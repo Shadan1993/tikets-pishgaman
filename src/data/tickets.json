@@ -1,0 +1,493 @@
+[
+  {
+    "id": 1,
+    "title": "خطا در ورود به حساب",
+    "requester": "سارا احمدی",
+    "status": "open",
+    "createdAt": "2026-12-20",
+    "description": "پس از وارد کردن رمز، پیام خطا نمایش داده می‌شود و صفحه ورود دوباره باز می‌شود.",
+    "priority": "high",
+    "history": [
+      {
+        "id": "1-1",
+        "type": "note_added",
+        "createdAt": "2026-12-20T09:00:00+03:30",
+        "text": "بروز مشکل پس از وارد کردن رمز تأیید شد."
+      },
+      {
+        "id": "1-2",
+        "type": "priority_changed",
+        "createdAt": "2026-12-20T10:00:00+03:30",
+        "from": "medium",
+        "to": "high"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "تأخیر در ارسال کد ورود",
+    "requester": "علی رضایی",
+    "status": "in_progress",
+    "createdAt": "2026-12-21",
+    "description": "کد یک‌بارمصرف چند دقیقه بعد می‌رسد و تا آن زمان اعتبارش تمام شده است.",
+    "priority": "medium",
+    "history": [
+      {
+        "id": "2-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-21T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "رفع مشکل ورود در موبایل",
+    "requester": "مریم محمدی",
+    "status": "closed",
+    "createdAt": "2026-12-22",
+    "description": "دکمه ورود روی صفحه کوچک دیده نمی‌شد. پس از به‌روزرسانی مشکل برطرف شد.",
+    "priority": "low",
+    "history": [
+      {
+        "id": "3-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-22T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      },
+      {
+        "id": "3-2",
+        "type": "status_changed",
+        "createdAt": "2026-12-22T10:00:00+03:30",
+        "from": "in_progress",
+        "to": "closed"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "دانلود نشدن فاکتور",
+    "requester": "رضا کریمی",
+    "status": "open",
+    "createdAt": "2026-12-23",
+    "description": "با انتخاب گزینه دانلود فاکتور، هیچ فایلی دریافت نمی‌شود.",
+    "priority": "medium",
+    "history": [
+      {
+        "id": "4-1",
+        "type": "note_added",
+        "createdAt": "2026-12-23T09:00:00+03:30",
+        "text": "دانلود از صفحه جزئیات هم بررسی شود."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "ویرایش شماره تماس",
+    "requester": "نازنین حسینی",
+    "status": "in_progress",
+    "createdAt": "2026-12-24",
+    "description": "شماره جدید در فرم ذخیره می‌شود ولی در پروفایل هنوز شماره قبلی نمایش داده می‌شود.",
+    "priority": "low",
+    "history": [
+      {
+        "id": "5-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-24T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      },
+      {
+        "id": "5-2",
+        "type": "priority_changed",
+        "createdAt": "2026-12-24T10:00:00+03:30",
+        "from": "medium",
+        "to": "low"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "اصلاح نام در پروفایل",
+    "requester": "کیان مرادی",
+    "status": "closed",
+    "createdAt": "2026-12-25",
+    "description": "نام خانوادگی در پروفایل اشتباه ثبت شده بود و اکنون اصلاح شده است.",
+    "priority": "high",
+    "history": [
+      {
+        "id": "6-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-25T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      },
+      {
+        "id": "6-2",
+        "type": "status_changed",
+        "createdAt": "2026-12-25T10:00:00+03:30",
+        "from": "in_progress",
+        "to": "closed"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "نمایش سفارش تکراری",
+    "requester": "نرگس موسوی",
+    "status": "open",
+    "createdAt": "2026-12-26",
+    "description": "یک سفارش با شماره یکسان دو بار در تاریخچه نمایش داده می‌شود.",
+    "priority": "low",
+    "history": []
+  },
+  {
+    "id": 8,
+    "title": "فعال نشدن اعلان‌ها",
+    "requester": "امیر نادری",
+    "status": "in_progress",
+    "createdAt": "2026-12-27",
+    "description": "با وجود فعال بودن اعلان‌ها در تنظیمات، پیام تغییر وضعیت سفارش ارسال نمی‌شود.",
+    "priority": "high",
+    "history": [
+      {
+        "id": "8-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-27T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      },
+      {
+        "id": "8-2",
+        "type": "note_added",
+        "createdAt": "2026-12-27T10:00:00+03:30",
+        "text": "تنظیمات اعلان درخواست‌دهنده بررسی شد."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "تغییر نشانی ارسال",
+    "requester": "لیلا حیدری",
+    "status": "closed",
+    "createdAt": "2026-12-28",
+    "description": "نشانی جدید جایگزین شد و در جزئیات سفارش نمایش داده می‌شود.",
+    "priority": "medium",
+    "history": [
+      {
+        "id": "9-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-28T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      },
+      {
+        "id": "9-2",
+        "type": "status_changed",
+        "createdAt": "2026-12-28T10:00:00+03:30",
+        "from": "in_progress",
+        "to": "closed"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "پرداخت ناموفق سفارش",
+    "requester": "آرمان صادقی",
+    "description": "پس از بازگشت از درگاه، سفارش همچنان در انتظار پرداخت است.",
+    "status": "open",
+    "createdAt": "2026-12-02",
+    "priority": "high",
+    "history": [
+      {
+        "id": "10-1",
+        "type": "note_added",
+        "createdAt": "2026-12-02T09:00:00+03:30",
+        "text": "شماره سفارش برای بررسی ثبت شد."
+      },
+      {
+        "id": "10-2",
+        "type": "priority_changed",
+        "createdAt": "2026-12-02T10:00:00+03:30",
+        "from": "medium",
+        "to": "high"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "مغایرت مبلغ فاکتور",
+    "requester": "ترانه جعفری",
+    "description": "مبلغ تخفیف در فاکتور نهایی منظور نشده است.",
+    "status": "in_progress",
+    "createdAt": "2026-12-03",
+    "priority": "medium",
+    "history": [
+      {
+        "id": "11-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-03T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      },
+      {
+        "id": "11-2",
+        "type": "note_added",
+        "createdAt": "2026-12-03T10:00:00+03:30",
+        "text": "فاکتور و مبلغ نهایی مقایسه شوند."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "نمایش تصویر اشتباه محصول",
+    "requester": "پویا شریفی",
+    "description": "تصویر بندانگشتی با تصویر صفحه محصول متفاوت است.",
+    "status": "closed",
+    "createdAt": "2026-12-04",
+    "priority": "low",
+    "history": [
+      {
+        "id": "12-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-04T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      },
+      {
+        "id": "12-2",
+        "type": "status_changed",
+        "createdAt": "2026-12-04T10:00:00+03:30",
+        "from": "in_progress",
+        "to": "closed"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "عدم دریافت ایمیل تأیید",
+    "requester": "هستی امینی",
+    "description": "ایمیل تأیید ثبت سفارش حتی در پوشه هرزنامه دیده نمی‌شود.",
+    "status": "open",
+    "createdAt": "2026-12-05",
+    "priority": "medium",
+    "history": []
+  },
+  {
+    "id": 14,
+    "title": "ثبت نشدن کد تخفیف",
+    "requester": "نیما اکبری",
+    "description": "با وارد کردن کد معتبر، پیام «کد یافت نشد» نمایش داده می‌شود.",
+    "status": "in_progress",
+    "createdAt": "2026-12-06",
+    "priority": "low",
+    "history": [
+      {
+        "id": "14-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-06T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "اختلال در بارگذاری پیوست",
+    "requester": "نگین عباسی",
+    "description": "بارگذاری تصویر پس از انتخاب فایل روی صفر درصد می‌ماند.",
+    "status": "closed",
+    "createdAt": "2026-12-07",
+    "priority": "high",
+    "history": [
+      {
+        "id": "15-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-07T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      },
+      {
+        "id": "15-2",
+        "type": "status_changed",
+        "createdAt": "2026-12-07T10:00:00+03:30",
+        "from": "in_progress",
+        "to": "closed"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "خطا در انتخاب نشانی",
+    "requester": "سامان بهرامی",
+    "description": "پس از انتخاب نشانی دوم، نشانی اول در خلاصه سفارش نمایش داده می‌شود.",
+    "status": "open",
+    "createdAt": "2026-12-08",
+    "priority": "low",
+    "history": []
+  },
+  {
+    "id": 17,
+    "title": "نمایش نادرست موجودی",
+    "requester": "آوا رستمی",
+    "description": "کالا در لیست موجود است اما در صفحه جزئیات ناموجود نمایش داده می‌شود.",
+    "status": "in_progress",
+    "createdAt": "2026-12-09",
+    "priority": "high",
+    "history": [
+      {
+        "id": "17-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-09T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      },
+      {
+        "id": "17-2",
+        "type": "note_added",
+        "createdAt": "2026-12-09T10:00:00+03:30",
+        "text": "موجودی در لیست و جزئیات یکسان نیست."
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "درخواست لغو سفارش",
+    "requester": "پارسا رحیمی",
+    "description": "درخواست‌دهنده می‌خواهد سفارش را پیش از ارسال لغو کند.",
+    "status": "closed",
+    "createdAt": "2026-12-10",
+    "priority": "medium",
+    "history": [
+      {
+        "id": "18-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-10T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      },
+      {
+        "id": "18-2",
+        "type": "priority_changed",
+        "createdAt": "2026-12-10T10:00:00+03:30",
+        "from": "low",
+        "to": "medium"
+      },
+      {
+        "id": "18-3",
+        "type": "status_changed",
+        "createdAt": "2026-12-10T11:00:00+03:30",
+        "from": "in_progress",
+        "to": "closed"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "بررسی زمان تحویل",
+    "requester": "مهسا کاظمی",
+    "description": "زمان تحویل در صفحه سفارش با پیامک تأیید متفاوت است.",
+    "status": "open",
+    "createdAt": "2026-12-11",
+    "priority": "high",
+    "history": []
+  },
+  {
+    "id": 20,
+    "title": "پاک نشدن سبد خرید",
+    "requester": "یاسین محمودی",
+    "description": "بعد از ثبت موفق سفارش، اقلام هنوز در سبد خرید باقی مانده‌اند.",
+    "status": "in_progress",
+    "createdAt": "2026-12-12",
+    "priority": "medium",
+    "history": [
+      {
+        "id": "20-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-12T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "title": "مشکل نمایش متن در موبایل",
+    "requester": "شیوا یوسفی",
+    "description": "متن توضیحات در عرض‌های کوچک از کادر بیرون می‌زند.",
+    "status": "closed",
+    "createdAt": "2026-12-13",
+    "priority": "low",
+    "history": [
+      {
+        "id": "21-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-13T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      },
+      {
+        "id": "21-2",
+        "type": "status_changed",
+        "createdAt": "2026-12-13T10:00:00+03:30",
+        "from": "in_progress",
+        "to": "closed"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "title": "تغییر زمان ارسال",
+    "requester": "کیانا میرزایی",
+    "description": "درخواست‌دهنده می‌خواهد زمان ارسال را به روز بعد منتقل کند.",
+    "status": "open",
+    "createdAt": "2026-12-14",
+    "priority": "medium",
+    "history": []
+  },
+  {
+    "id": 23,
+    "title": "فیلتر نشدن سفارش‌ها",
+    "requester": "فرید عزیزی",
+    "description": "با انتخاب بازه زمانی، لیست همه سفارش‌ها را نشان می‌دهد.",
+    "status": "in_progress",
+    "createdAt": "2026-12-15",
+    "priority": "low",
+    "history": [
+      {
+        "id": "23-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-15T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "title": "تکرار پیام تأیید",
+    "requester": "بهار قاسمی",
+    "description": "برای یک سفارش دو پیام تأیید یکسان دریافت شده است.",
+    "status": "closed",
+    "createdAt": "2026-12-16",
+    "priority": "high",
+    "history": [
+      {
+        "id": "24-1",
+        "type": "status_changed",
+        "createdAt": "2026-12-16T09:00:00+03:30",
+        "from": "open",
+        "to": "in_progress"
+      },
+      {
+        "id": "24-2",
+        "type": "status_changed",
+        "createdAt": "2026-12-16T10:00:00+03:30",
+        "from": "in_progress",
+        "to": "closed"
+      }
+    ]
+  }
+]

@@ -1,0 +1,92 @@
+@layer theme, base, kashi.elements, kashi.tokens, kashi.base, kashi.components, components, utilities;
+
+@import "vazirmatn/Vazirmatn-Variable-font-face.css";
+@import "@kashi-ui/css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", Tahoma, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --k-font-sans: "Vazirmatn", Tahoma, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --k-font-display: "Vazirmatn", Tahoma, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  font-family: var(--k-font-sans);
+  background-color: var(--k-bg-secondary);
+  color: var(--k-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle Kashi (Persian geometric tile) header accent */
+.kashi-tile-accent {
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--k-firoozeh-500) 14%, transparent) 1px, transparent 0),
+    linear-gradient(135deg, color-mix(in srgb, var(--k-firoozeh-50) 65%, white), color-mix(in srgb, var(--k-lajvard-50) 55%, white));
+  background-size: 18px 18px, 100% 100%;
+}
+
+/* Ensure native <select> inside Kashi Select shows full width inside grid cells */
+.k-field .k-select,
+.k-field .k-select__control {
+  width: 100%;
+}
+
+/* Responsive mobile card layout for single-DOM ticket table */
+@media (max-width: 768px) {
+  .ticket-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .ticket-table,
+  .ticket-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .ticket-table tr.ticket-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--k-border-secondary);
+  }
+
+  .ticket-table td {
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  .ticket-table td.col-check {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .ticket-table td.col-title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ticket-table td.col-requester,
+  .ticket-table td.col-date {
+    grid-column: 1 / -1;
+    font-size: 0.82rem;
+  }
+
+  .ticket-table td.col-status,
+  .ticket-table td.col-priority {
+    display: inline-flex;
+  }
+}
