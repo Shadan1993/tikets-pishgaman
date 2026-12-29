@@ -509,4 +509,115 @@ describe('Support Tickets Panel', () => {
 
     expect(screen.getByText('تیکت مورد نظر پیدا نشد')).toBeInTheDocument();
   });
+
+  it('scenario: select-all only selects current page (10 items) and clears on filter or sort change', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    // Page 1 has 10 tickets out of 24
+    await user.click(screen.getByLabelText('انتخاب همه در این صفحه'));
+    expect(screen.getByText(/۱۰ تیکت انتخاب شده/)).toBeInTheDocument();
+
+    // Changing sort clears selection
+    await user.selectOptions(screen.getByLabelText('مرتب‌سازی'), 'oldest');
+    expect(screen.queryByText(/تیکت انتخاب شده/)).not.toBeInTheDocument();
+
+    // Select all again, then change priority filter -> selection clears
+    await user.click(screen.getByLabelText('انتخاب همه در این صفحه'));
+    expect(screen.getByText(/۱۰ تیکت انتخاب شده/)).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText('اولویت'), 'high');
+    expect(screen.queryByText(/تیکت انتخاب شده/)).not.toBeInTheDocument();
+  });
+
+  it('scenario: editing a ticket title so it no longer matches active search keeps search active and informs user', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(screen.getByLabelText('جست‌وجو بر اساس عنوان'), 'نشانی ارسال');
+    expect(screen.getByText(/تعداد کل نتایج:/)).toHaveTextContent('۱');
+
+    // Open side panel and edit title to no longer match "نشانی ارسال"
+    await user.click(
+      screen.getByRole('button', { name: /نمای سریع تیکت تغییر نشانی ارسال/ })
+    );
+    const details = screen.getByRole('complementary');
+    await user.click(within(details).getByRole('button', { name: 'ویرایش تیکت' }));
+    const titleInput = within(details).getByLabelText(/عنوان تیکت/);
+    await user.clear(titleInput);
+    await user.type(titleInput, 'عنوان کاملاً متفاوت');
+    await user.click(within(details).getByRole('button', { name: 'ذخیره' }));
+
+    // Search query was NOT cleared automatically, list shows 0 results, and notice warns user
+    expect(screen.getByLabelText('جست‌وجو بر اساس عنوان')).toHaveValue('نشانی ارسال');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'با فیلترهای فعال همخوانی ندارد'
+    );
+    expect(screen.getByText('هیچ تیکتی پیدا نشد')).toBeInTheDocument();
+
+    // Clear filters button restores all 24 tickets
+    await user.click(
+      within(screen.getByText('هیچ تیکتی پیدا نشد').closest('div')!).getByRole(
+        'button',
+        { name: 'پاک کردن جست‌وجو و فیلترها' }
+      )
+    );
+    expect(screen.getByText(/تعداد کل نتایج:/)).toHaveTextContent('۲۴');
+  });
+
+  it('scenario: changing priority on dynamic /tickets/:id page records newest-first history and persists', async () => {
+    const user = userEvent.setup();
+    resetBrowserState('/tickets/7');
+    render(<App />);
+
+    // Ticket #7 starts with empty history and priority "low"
+    expect(
+      screen.getByText('هنوز رویدادی برای این تیکت ثبت نشده است.')
+    ).toBeInTheDocument();
+
+    await user.selectOptions(screen.getByLabelText('تغییر اولویت'), 'high');
+    expect(
+      screen.getByText('تغییر اولویت از «کم» به «زیاد»')
+    ).toBeInTheDocument();
+
+    // Add a note afterwards -> note appears BEFORE the priority change (newest first)
+    await user.type(
+      screen.getByLabelText('متن یادداشت داخلی'),
+      'اولویت به زیاد تغییر یافت'
+    );
+    await user.click(screen.getByRole('button', { name: 'ثبت یادداشت' }));
+
+    const historyRegion = screen.getByRole('region', { name: 'تاریخچه تیکت' });
+    const historyItems = within(historyRegion).getAllByRole('listitem');
+    expect(historyItems[0]).toHaveTextContent(
+      'یادداشت داخلی: اولویت به زیاد تغییر یافت'
+    );
+    expect(historyItems[1]).toHaveTextContent('تغییر اولویت از «کم» به «زیاد»');
+  });
+
+  it('scenario: /submit page leaves cleanly when untouched and prompts when dirty', async () => {
+    const user = userEvent.setup();
+    resetBrowserState('/submit');
+    render(<App />);
+
+    // Untouched form navigates back immediately without confirmation dialog
+    await user.click(
+      screen.getByRole('button', { name: 'انصراف و ورود به پنل' })
+    );
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    expect(window.location.pathname).toBe('/');
+
+    // Go back to /submit, type in title, then try navigating away -> confirmation shown
+    await user.click(screen.getByRole('button', { name: 'ثبت تیکت کاربر' }));
+    await user.type(screen.getByLabelText(/عنوان تیکت/), 'تغییر ذخیره‌نشده');
+    await user.click(
+      screen.getByRole('button', { name: 'پنل مدیریت تیکت‌ها' })
+    );
+
+    const confirm = screen.getByRole('alertdialog');
+    expect(confirm).toBeInTheDocument();
+    await user.click(
+      within(confirm).getByRole('button', { name: 'خروج بدون ذخیره' })
+    );
+    expect(window.location.pathname).toBe('/');
+  });
 });

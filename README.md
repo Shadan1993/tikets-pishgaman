@@ -49,3 +49,39 @@ npm run test:watch
 - تغییر ترتیب مرتب‌سازی
 - پس از اجرای موفق تغییر وضعیت گروهی (یا بازگردانی داده‌های اولیه و ناوبری Back/Forward مرورگر)
 - همچنین اگر تیکتی از لیست صفحهٔ فعلی خارج شود (مثلاً تغییر وضعیت آن باعث خروج از فیلتر فعلی شود)، از مجموعهٔ انتخاب‌ها حذف می‌شود.
+
+## سناریوهای تست و دمو (مختصر)
+
+برای تست دستی یا ارائهٔ دمو، هر بخش زیر را می‌توان در مرورگر نمایش داد و سپس با دستور کنار آن به‌صورت خودکار تست کرد (مجموعاً ۲۵ تست در `src/utils/ticketLogic.test.ts` و `src/App.test.tsx`):
+
+1. **جست‌وجو، فیلتر همزمان، مرتب‌سازی و URL**: جست‌وجوی عنوان + وضعیت + اولویت همزمان اعمال می‌شوند، تغییر ترتیب (`sort`) در URL ذخیره می‌شود و با Refresh و Back/Forward برمی‌گردد.
+   ```bash
+   npm test -- -t "1. applies title search"
+   npm test -- -t "restores previous list settings on browser popstate"
+   ```
+
+2. **جزئیات، تاریخچهٔ نزولی و خروج از لیست فیلترشده**: بستن یک تیکت زیر فیلتر «باز» آن را از لیست خارج می‌کند اما جزئیات و تاریخچه‌اش (همراه با مقدار قبلی/جدید و بدون ثبت رویداد تکراری) باز می‌ماند.
+   ```bash
+   npm test -- -t "2. closing an open ticket removes it"
+   npm test -- -t "prevents duplicate history event on same value"
+   ```
+
+3. **ثبت، ویرایش و تغییرات ذخیره‌نشده**: فرم‌ها مقدار فقط فاصله را رد می‌کنند، ویرایش قبل از «ذخیره» اعمال نمی‌شود، خروج با دادهٔ ذخیره‌نشده تأیید می‌گیرد، ثبت کاربر در `/submit` وارد پنل می‌شود و فیلتر فعال تغییر نمی‌کند.
+   ```bash
+   npm test -- -t "validates create ticket form"
+   npm test -- -t "lets a user submit a ticket on /submit"
+   npm test -- -t "prompts for confirmation when navigating away"
+   ```
+
+4. **عملیات گروهی و صفحه‌بندی**: «انتخاب همه» فقط برای صفحهٔ فعلی است، با تغییر صفحه/فیلتر/مرتب‌سازی پاک می‌شود، و در تغییر وضعیت گروهی فقط تیکت‌های تغییریافته تاریخچه می‌گیرند.
+   ```bash
+   npm test -- -t "3. bulk status change only affects selected tickets"
+   npm test -- -t "scenario: select-all only selects current page"
+   ```
+
+5. **مسیر داینامیک `/tickets/:id`، `localStorage` و بازیابی خطا**: کلیک روی هر ردیف به `/tickets/:id` می‌رود، تغییرات پس از Refresh از `localStorage` و فیلترها از URL بازیابی می‌شوند، و دادهٔ خراب با دکمهٔ «بازگشت به داده‌های اولیه» اصلاح می‌شود.
+   ```bash
+   npm test -- -t "4. restores ticket changes from localStorage"
+   npm test -- -t "clicking anywhere on a ticket row navigates to /tickets/:id"
+   npm test -- -t "recovers gracefully when localStorage data is corrupted"
+   ```
